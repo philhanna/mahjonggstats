@@ -46,7 +46,7 @@ class TextPresenter:
         """Format ``history`` according to ``query`` and return the result.
 
         Dispatches to the appropriate private helper based on the flags in
-        ``query``.  ``level_names_only`` takes priority; otherwise ``verbose``
+        ``query``.  ``level_names`` takes priority; otherwise ``verbose``
         selects full statistics, and the default produces the summary table.
 
         Args:
@@ -61,7 +61,7 @@ class TextPresenter:
             ValueError: If ``query.name`` is set to a level name that does
                 not exist in ``history``.
         """
-        if query.level_names_only:
+        if query.level_names:
             return self._show_level_names(history, query)
 
         output: list[str] = []
@@ -124,7 +124,7 @@ class TextPresenter:
     def _show_level_names(self, history: History, query: StatsQueryPort) -> str:
         """Return an alphabetically sorted list of level names, one per line.
 
-        Used when ``query.level_names_only`` is ``True`` (``-l`` flag).
+        Used when ``query.level_names`` is ``True`` (``-l`` flag).
 
         Args:
             history: The domain aggregate containing all levels.

@@ -16,7 +16,7 @@ class StatsQueryPort:
 
     Attributes:
         name: If non-empty, restrict output to this level name only.
-        level_names_only: When ``True``, print only the list of level names.
+        level_names: When ``True``, print only the list of level names.
         sort_field: Column to sort by: ``G`` (games), ``N`` (name),
             ``A`` (average time), or ``M`` (minimum time, the default).
         sort_descending: When ``True``, reverse the sort order.
@@ -25,7 +25,7 @@ class StatsQueryPort:
     """
 
     name: str = ""
-    level_names_only: bool = False
+    level_names: bool = False
     sort_field: str = "M"
     sort_descending: bool = False
     verbose: bool = False

@@ -22,7 +22,7 @@ main()                                          cli.py:12
 │       │   └── History.level_names()           domain/history.py:80
 │       │       └── LevelHistory.mean()  [×N]   domain/level_history.py:45
 │       │
-│       ├── [if level_names_only]
+│       ├── [if level_names]
 │       │   └── _show_level_names(...)          adapters/text_presenter.py:124
 │       │
 │       ├── [if verbose]

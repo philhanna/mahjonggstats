@@ -37,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
         sort_field, sort_descending = validate_sort_option(ns.sort)
         query = StatsQueryPort(
             name=ns.name,
-            level_names_only=ns.level_names_only,
+            level_names=ns.level_names,
             sort_field=sort_field,
             sort_descending=sort_descending,
             verbose=ns.verbose,
@@ -71,11 +71,10 @@ def build_parser() -> argparse.ArgumentParser:
         prog="mahjonggstats",
         description="Displays statistics from Gnome mahjongg.",
     )
-    parser.add_argument("--version", action="version", version=f"%(prog)s {version}")
     parser.add_argument("-n", "--name", default="", help="Include only level name NAME")
     parser.add_argument(
         "-l",
-        "--level-names-only",
+        "--level-names",
         action="store_true",
         help="Show level names only",
     )
@@ -83,9 +82,10 @@ def build_parser() -> argparse.ArgumentParser:
         "-s",
         "--sort",
         default="MA",
-        help="Sort by games, name, average, or min with A or D direction",
+        help="Sort by games, name, average, or min",
     )
     parser.add_argument("-v", "--verbose", action="store_true", help="Show complete statistics")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {version}")
     return parser
 
 

@@ -10,7 +10,7 @@ from mahjonggstats.ports.stats_query_port import StatsQueryPort
 def _query(**overrides) -> StatsQueryPort:
     defaults = dict(
         name="",
-        level_names_only=False,
+        level_names=False,
         sort_field="M",
         sort_descending=False,
         verbose=False,
@@ -25,8 +25,8 @@ def test_presenter_summary_mode(history) -> None:
     assert "average=" in output
 
 
-def test_presenter_level_names_only(history) -> None:
-    output = TextPresenter().render(history, _query(level_names_only=True))
+def test_presenter_level_names(history) -> None:
+    output = TextPresenter().render(history, _query(level_names=True))
     assert output.splitlines() == ["difficult", "easy", "ziggurat"]
 
 
