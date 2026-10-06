@@ -4,8 +4,13 @@ This project adheres to [Semantic Versioning].
 The format is based on [Keep a Changelog].
 	
 ## [Unreleased]
+
+## [4.2.0] - 2026-10-05
 ### Added
 - `--version` option prints the current application version and exits.
+
+### Changed
+- Slightly changed argument names.
 
 ## [4.1.1] - 2026-03-25
 ### Added
